@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Lectura Veloz – Prototipo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eaf4f1;
+        --card: #fff;
+        --ink: #0f2b3a;
+        --mut: #5b7280;
+        --teal: #1fa38a;
+        --blue: #2f6fdb;
+        --org: #f28c28;
+        --red: #d64545;
+        --line: #dce8e4;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0b1b24;
+          --card: #14303d;
+          --ink: #f2f6f4;
+          --mut: #9db5be;
+          --line: #23465a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Nunito, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .phone {
+        width: 100%;
+        max-width: 400px;
+        height: min(100%, 800px);
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      @media (min-width: 500px) {
+        .phone {
+          border: 10px solid #0f2b3a;
+          border-radius: 44px;
+          box-shadow: 0 20px 60px rgba(15, 43, 58, 0.3);
+        }
+      }
+      .screen {
+        display: none;
+        flex: 1;
+        overflow-y: auto;
+        padding: 22px 20px;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .screen.on {
+        display: flex;
+        animation: in 0.3s;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      h1 {
+        font-size: 26px;
+        margin: 0;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0;
+        font-weight: 800;
+      }
+      p {
+        margin: 0;
+      }
+      .mut {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 16px;
+        border: 1px solid var(--line);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .av {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--teal), var(--blue));
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+      }
+      .bar {
+        height: 12px;
+        background: var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--blue));
+        border-radius: 8px;
+        transition: width 0.6s;
+      }
+      .btn {
+        border: 0;
+        border-radius: 16px;
+        padding: 14px;
+        font:
+          800 17px Nunito,
+          Arial;
+        color: #fff;
+        background: var(--teal);
+        cursor: pointer;
+        width: 100%;
+      }
+      .btn.o {
+        background: var(--org);
+      }
+      .btn.s {
+        background: var(--blue);
+        padding: 9px 14px;
+        font-size: 14px;
+        width: auto;
+      }
+      .txt {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+      }
+      .txt.sel {
+        border: 2px solid var(--teal);
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 800;
+        background: var(--teal);
+        color: #fff;
+        border-radius: 10px;
+        padding: 3px 9px;
+        white-space: nowrap;
+      }
+      .read {
+        font-size: 20px;
+        line-height: 1.7;
+      }
+      .read span {
+        padding: 1px 2px;
+        border-radius: 5px;
+        transition: 0.2s;
+      }
+      .read span.d {
+        background: #bdebdd;
+        color: #0f2b3a;
+      }
+      .time {
+        font-size: 48px;
+        font-weight: 800;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .wave {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        justify-content: center;
+        height: 64px;
+      }
+      .wave i {
+        width: 6px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--blue);
+        transition: height 0.12s;
+      }
+      .mic {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--red);
+        color: #fff;
+        font-size: 34px;
+        align-self: center;
+        cursor: pointer;
+        box-shadow: 0 0 0 0 rgba(214, 69, 69, 0.5);
+      }
+      .mic.rec {
+        animation: pulse 1.2s infinite;
+      }
+      @keyframes pulse {
+        to {
+          box-shadow: 0 0 0 22px rgba(214, 69, 69, 0);
+        }
+      }
+      .ppm {
+        font-size: 84px;
+        font-weight: 800;
+        color: var(--teal);
+        line-height: 1;
+        text-align: center;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 6px 12px;
+        background: #fde9d2;
+        color: #8a4b0a;
+      }
+      .chip.g {
+        background: #d7f3ea;
+        color: #0e6b58;
+      }
+      .chip.r {
+        background: #f9d9d9;
+        color: #8c2222;
+      }
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 110px;
+      }
+      .chart div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 4px;
+        height: 100%;
+        font-size: 12px;
+        color: var(--mut);
+      }
+      .chart b {
+        width: 100%;
+        border-radius: 8px 8px 0 0;
+        background: var(--blue);
+      }
+      .medals {
+        display: flex;
+        gap: 10px;
+      }
+      .medals div {
+        flex: 1;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .medals span {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 4px;
+        border-radius: 50%;
+        font-size: 28px;
+        background: #f6e3c8;
+      }
+      .medals .lock {
+        opacity: 0.35;
+        filter: grayscale(1);
+      }
+      .rk {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 700;
+      }
+      .hb {
+        display: grid;
+        grid-template-columns: 96px 1fr 40px;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      .er {
+        background: #f9d9d9;
+        color: #8c2222;
+        border-radius: 5px;
+        padding: 0 3px;
+      }
+      .ep {
+        background: #fde9d2;
+        color: #8a4b0a;
+        border-radius: 5px;
+        padding: 0 3px;
+      }
+      .wd {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+      .rec {
+        border: 2px solid var(--org);
+      }
+      .gc {
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 10px 0;
+        font:
+          800 15px Nunito,
+          Arial;
+        cursor: pointer;
+        flex: 1;
+      }
+      .gc.on {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+      .grid {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: var(--card);
+        color: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        font:
+          600 15px Nunito,
+          Arial;
+        margin-top: 6px;
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--mut);
+        display: block;
+        margin-top: 10px;
+      }
+      .li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .li button {
+        border: 0;
+        background: none;
+        color: var(--red);
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .toast {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 80px;
+        background: #0f2b3a;
+        color: #fff;
+        border-radius: 14px;
+        padding: 12px;
+        font-weight: 700;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+      }
+      .toast.on {
+        opacity: 1;
+      }
+      nav {
+        display: flex;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      nav button {
+        flex: 1;
+        background: none;
+        border: 0;
+        font:
+          700 12px Nunito,
+          Arial;
+        color: var(--mut);
+        padding: 8px 0;
+        cursor: pointer;
+      }
+      nav button b {
+        display: block;
+        font-size: 22px;
+      }
+      nav button.on {
+        color: var(--teal);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <section class="screen on" id="s0">
+        <div class="row">
+          <div class="av">🧑‍🎓</div>
+          <div>
+            <h1 id="hello"></h1>
+            <p class="mut" id="sub"></p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Reto de hoy</h2>
+          <p class="mut" style="margin: 4px 0 10px" id="goal"></p>
+          <div class="bar"><i style="width: 60%"></i></div>
+        </div>
+        <div id="list" style="display: flex; flex-direction: column; gap: 12px"></div>
+        <button class="btn" onclick="go(1)">🎤 Comenzar a leer</button>
+      </section>
+      <section class="screen" id="s1">
+        <h2 id="ttl"></h2>
+        <div class="card read" id="read"></div>
+        <div class="time" id="time">00:00</div>
+        <div class="wave" id="wave"></div>
+        <button class="mic" id="mic" aria-label="Grabar">🎙️</button>
+        <p class="mut" style="text-align: center">
+          Toca el micrófono y lee en voz alta (demo simulada)
+        </p>
+      </section>
+      <section class="screen" id="s2">
+        <h2>Tu resultado</h2>
+        <div class="card">
+          <div class="ppm" id="ppm">0</div>
+          <p class="mut" style="text-align: center; margin: 6px 0 12px">
+            palabras por minuto
+          </p>
+          <div class="bar"><i id="pb" style="width: 0"></i></div>
+          <p class="mut" style="margin-top: 6px" id="mg"></p>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">Desglose de la lectura</h2>
+          <div id="bk"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">PPM por oración</h2>
+          <div class="chart" id="sent" style="margin-top: 10px"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">Tu lectura, palabra por palabra</h2>
+          <p class="wd" id="wd" style="margin-top: 8px"></p>
+          <p class="mut" style="margin-top: 6px">
+            <span class="er">rojo</span> error de pronunciación ·
+            <span class="ep">naranja</span> pausa larga
+          </p>
+        </div>
+        <div class="card rec" id="recs"></div>
+        <button class="btn o" onclick="go(3)">Ver mi progreso</button>
+      </section>
+      <section class="screen" id="s3">
+        <h2>Progreso semanal</h2>
+        <div class="card">
+          <div class="chart">
+            <div><b style="height: 50%"></b>L</div>
+            <div><b style="height: 58%"></b>M</div>
+            <div><b style="height: 55%"></b>X</div>
+            <div><b style="height: 72%"></b>J</div>
+            <div><b style="height: 80%; background: var(--teal)"></b>V</div>
+          </div>
+        </div>
+        <h2>Medallero</h2>
+        <div class="medals">
+          <div><span>🥉</span>Lector de Bronce</div>
+          <div><span>⏸️</span>Maestro de las Pausas</div>
+          <div class="lock"><span>🥈</span>Lector de Plata</div>
+        </div>
+        <h2>Ranquing de clase</h2>
+        <div class="card">
+          <div class="rk">
+            <span>⭐ Mejor marca personal</span
+            ><span style="color: var(--teal)" id="rn"></span>
+          </div>
+          <div class="rk"><span>Promedio 3° A</span><span>108 PPM</span></div>
+          <div class="rk" style="border: 0">
+            <span>Promedio 3° B</span><span>104 PPM</span>
+          </div>
+        </div>
+        <button
+          class="btn"
+          onclick="toast('Informe mensual listo para docentes y padres (demo)')"
+        >
+          📄 Informe mensual
+        </button>
+      </section>
+      <section class="screen" id="s4">
+        <h2>Mi perfil</h2>
+        <div class="card">
+          <div class="row">
+            <div class="av">🧑‍🎓</div>
+            <div style="flex: 1">
+              <label style="margin: 0">Nombre</label><input id="nm" maxlength="20" />
+            </div>
+          </div>
+          <label>Curso / grado</label>
+          <div class="grid" id="gg"></div>
+          <label>Sección</label>
+          <div class="grid" id="ss"></div>
+        </div>
+        <p class="mut">
+          Los textos y la meta de PPM se adaptan automáticamente a tu curso.
+        </p>
+        <button class="btn s" style="align-self: flex-start" onclick="go(5)">
+          🧑‍🏫 Entrar al panel docente
+        </button>
+      </section>
+      <section class="screen" id="s5">
+        <div class="row">
+          <h2 style="flex: 1">Panel docente</h2>
+          <button class="btn s" onclick="go(4)">← Volver</button>
+        </div>
+        <div class="card">
+          <label style="margin-top: 0">Curso</label
+          ><select id="ag"></select>
+          <label>Meta de lectura (PPM)</label>
+          <div class="row">
+            <input id="am" type="number" min="20" max="250" /><button
+              class="btn s"
+              style="margin-top: 6px"
+              onclick="saveGoal()"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">Subir texto</h2>
+          <label>Título</label><input id="at" maxlength="40" /> <label>Texto</label
+          ><textarea id="ab"></textarea> <label>Subir archivo .txt</label
+          ><input type="file" id="af" accept=".txt" />
+          <label style="display: flex; gap: 8px; align-items: center"
+            ><input type="checkbox" id="ar" style="width: auto; margin: 0" /> Texto de
+            refuerzo para la R</label
+          >
+          <button class="btn" style="margin-top: 12px" onclick="publish()">
+            Publicar texto
+          </button>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">Textos del curso</h2>
+          <div id="al"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 17px">Resumen de la clase</h2>
+          <div class="rk"><span>Promedio PPM</span><span>108</span></div>
+          <div class="rk"><span>Alumnos con meta lograda</span><span>12 de 25</span></div>
+          <div class="rk" style="border: 0">
+            <span>Dificultad frecuente en R</span
+            ><span style="color: var(--red)">7 alumnos</span>
+          </div>
+        </div>
+      </section>
+      <div class="toast" id="toast"></div>
+      <nav id="nav">
+        <button class="on"><b>🏠</b>Inicio</button><button><b>🎙️</b>Leer</button
+        ><button><b>📊</b>Análisis</button><button><b>🏅</b>Logros</button
+        ><button><b>👤</b>Perfil</button>
+      </nav>
+    </div>
+    <script>
+      var D = {
+        name: 'Sofía',
+        grade: 3,
+        sec: 'A',
+        goals: { 1: 60, 2: 90, 3: 120, 4: 130, 5: 140, 6: 150 },
+        err: { R: 4, n: 5 },
+        texts: [
+          {
+            t: 'El gato Tito',
+            g: 1,
+            b: 'Tito es un gato blanco. Tito toma leche. Luego Tito salta y juega con una pelota azul.',
+          },
+          {
+            t: 'La luna y el mar',
+            g: 2,
+            b: 'Cada noche la luna mira el mar. El mar se pone plateado y las olas cantan despacio. Los peces duermen contentos.',
+          },
+          {
+            t: 'La tortuga viajera',
+            g: 3,
+            b: 'Una tortuga muy curiosa decidió cruzar el gran bosque. Caminó despacio, pero nunca se detuvo. En el camino conoció a un zorro veloz que le preguntó por qué viajaba sola. Ella sonrió y respondió que cada paso era una nueva aventura.',
+          },
+          {
+            t: 'El cohete de Luna',
+            g: 3,
+            b: 'Luna construyó un cohete con cajas de cartón y mucha imaginación. Contó hasta diez en voz alta, cerró los ojos y despegó hacia las estrellas. Allí descubrió que leer era como volar: cada palabra la llevaba más lejos.',
+          },
+          {
+            t: 'El perro de Rosa',
+            g: 3,
+            r: 1,
+            b: 'El perro de Rosa corre rápido por el parque. Rosa le tira una rama y el perro regresa con la rama en la boca. Después beben agua fresca y duermen tranquilos bajo el gran árbol.',
+          },
+          {
+            t: 'Trabalenguas del carro',
+            g: 3,
+            r: 1,
+            b: 'Erre con erre cigarro, erre con erre barril. Rápido ruedan los carros del ferrocarril. Rita recorre el rancho con su carro rojo.',
+          },
+          {
+            t: 'El río que cantaba',
+            g: 4,
+            b: 'Había un río que cantaba al amanecer. Los niños del pueblo se sentaban en la orilla para escucharlo. Un día el río dejó de cantar y todos aprendieron a cuidar el agua.',
+          },
+          {
+            t: 'Los guardianes del bosque',
+            g: 5,
+            b: 'Los guardianes del bosque conocen cada árbol por su nombre. Recorren los senderos al amanecer y anotan los cambios que observan en la naturaleza.',
+          },
+          {
+            t: 'El faro de la isla',
+            g: 6,
+            b: 'Durante generaciones, el faro de la isla guio a los pescadores en las noches de tormenta. Su luz constante representaba esperanza para quienes regresaban a casa.',
+          },
+        ],
+      }
+      var $ = function (i) {
+          return document.getElementById(i)
+        },
+        sc = document.querySelectorAll('.screen'),
+        nb = document.querySelectorAll('nav button'),
+        cur = null,
+        iv = null,
+        sec = 0,
+        idx = 0,
+        words = []
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
+        })
+      }
+      function toast(m) {
+        var t = $('toast')
+        t.textContent = m
+        t.classList.add('on')
+        setTimeout(function () {
+          t.classList.remove('on')
+        }, 2200)
+      }
+      function go(n) {
+        stop(1)
+        sc.forEach(function (s, i) {
+          s.classList.toggle('on', i == n)
+        })
+        nb.forEach(function (b, i) {
+          b.classList.toggle('on', i == Math.min(n, 4))
+        })
+        if (n == 1) load()
+        if (n == 5) renderAdmin()
+        if (n == 0) renderHome()
+      }
+      nb.forEach(function (b, i) {
+        b.onclick = function () {
+          go(i)
+        }
+      })
+      function ensure() {
+        if (!cur || D.texts.indexOf(cur) < 0 || cur.g != D.grade)
+          cur =
+            D.texts.filter(function (t) {
+              return t.g == D.grade
+            })[0] || null
+      }
+      function item(t) {
+        var i = D.texts.indexOf(t)
+        return (
+          '<button class="card txt' +
+          (t === cur ? ' sel' : '') +
+          '" onclick="pick(' +
+          i +
+          ')"><span style="font-size:28px">' +
+          (t.r ? '🎯' : '📖') +
+          '</span><div style="flex:1"><b>' +
+          esc(t.t) +
+          '</b><p class="mut">' +
+          t.b.split(' ').length +
+          ' palabras</p></div><span class="tag"' +
+          (t.r ? ' style="background:var(--org)"' : '') +
+          '>' +
+          (t.r ? 'Practica la R' : 'Nivel ' + t.g) +
+          '</span></button>'
+        )
+      }
+      function pick(i) {
+        cur = D.texts[i]
+        renderHome()
+      }
+      function renderHome() {
+        ensure()
+        var L = D.texts.filter(function (t) {
+            return t.g == D.grade
+          }),
+          R = L.filter(function (t) {
+            return t.r
+          }),
+          h = ''
+        $('hello').textContent = '¡Hola, ' + D.name + '!'
+        $('sub').textContent = D.grade + '° básico ' + D.sec + ' · racha de 5 días 🔥'
+        $('goal').textContent = 'Meta de tu curso: ' + D.goals[D.grade] + ' PPM'
+        $('rn').textContent = D.name
+        if (D.err.R >= 3 && R.length)
+          h +=
+            '<div class="card rec"><b>🎯 Recomendado para ti</b><p class="mut" style="margin:4px 0 10px">Fallas seguido en la R (' +
+            D.err.R +
+            ' de tus últimas ' +
+            D.err.n +
+            ' lecturas)</p><div style="display:flex;flex-direction:column;gap:10px">' +
+            R.map(item).join('') +
+            '</div></div>'
+        h +=
+          '<h2>Textos de tu curso</h2>' +
+          (L.length
+            ? L.filter(function (t) {
+                return !t.r
+              })
+                .map(item)
+                .join('')
+            : '<div class="card mut">Tu profe aún no sube textos para este curso.</div>')
+        $('list').innerHTML = h
+      }
+      var w = $('wave')
+      for (var k = 0; k < 24; k++) w.appendChild(document.createElement('i'))
+      function load() {
+        stop(1)
+        ensure()
+        $('ttl').textContent = cur ? cur.t : 'Sin textos'
+        $('read').innerHTML = cur
+          ? cur.b
+              .split(' ')
+              .map(function (x) {
+                return '<span>' + esc(x) + '</span>'
+              })
+              .join(' ')
+          : 'Tu profe aún no sube textos para este curso.'
+        words = $('read').children
+        idx = 0
+        sec = 0
+        $('time').textContent = '00:00'
+      }
+      function stop(s) {
+        if (!iv) return
+        clearInterval(iv)
+        iv = null
+        $('mic').classList.remove('rec')
+        $('mic').textContent = '🎙️'
+        ;[].forEach.call(w.children, function (i) {
+          i.style.height = '8px'
+        })
+        if (!s) result()
+      }
+      $('mic').onclick = function () {
+        if (!cur) return
+        if (iv) {
+          stop()
+          return
+        }
+        load()
+        $('mic').classList.add('rec')
+        $('mic').textContent = '⏹️'
+        var t = 0
+        iv = setInterval(function () {
+          t++
+          ;[].forEach.call(w.children, function (i) {
+            i.style.height = 8 + Math.random() * 52 + 'px'
+          })
+          if (t % 4 == 0) {
+            sec++
+            $('time').textContent = '00:' + String(sec).padStart(2, '0')
+          }
+          if (t % 5 == 0 && idx < words.length) words[idx++].classList.add('d')
+          if (idx >= words.length) stop()
+        }, 120)
+      }
+      function result() {
+        var g = D.goals[D.grade],
+          p = Math.min(Math.max(Math.round(idx / (Math.max(sec, 1) / 60)), 60), 160)
+        go(2)
+        $('mg').textContent = 'Meta de tu curso: ' + g + ' PPM'
+        var n = 0,
+          e = setInterval(function () {
+            n += 4
+            if (n >= p) {
+              n = p
+              clearInterval(e)
+            }
+            $('ppm').textContent = n
+            $('pb').style.width = Math.min(100, (n / g) * 100) + '%'
+          }, 20)
+        var ws = cur.b.split(' ').slice(0, idx || cur.b.split(' ').length),
+          bad = [],
+          hasR = D.err.R >= 3
+        $('wd').innerHTML = ws
+          .map(function (x, i) {
+            var c = x.toLowerCase().replace(/[^a-záéíóúñ]/g, '')
+            if (hasR && /^r|rr/.test(c)) {
+              bad.push(x.replace(/[^\wáéíóúñ]/gi, ''))
+              return '<span class="er">' + esc(x) + '</span>'
+            }
+            return i % 11 == 10 ? '<span class="ep">' + esc(x) + '</span>' : esc(x)
+          })
+          .join(' ')
+        var cat = [
+          ['Pronunciación', hasR ? 72 : 90, hasR ? 'var(--org)' : 'var(--teal)'],
+          ['Entonación', 86, 'var(--teal)'],
+          ['Pausas', 78, 'var(--blue)'],
+          ['Fluidez', Math.min(100, Math.round((p / g) * 100)), 'var(--blue)'],
+        ]
+        $('bk').innerHTML = cat
+          .map(function (c) {
+            return (
+              '<div class="hb"><span>' +
+              c[0] +
+              '</span><div class="bar"><i style="width:' +
+              c[1] +
+              '%;background:' +
+              c[2] +
+              '"></i></div><b>' +
+              c[1] +
+              '%</b></div>'
+            )
+          })
+          .join('')
+        var S = cur.b.split(/(?<=\.)\s+/)
+        $('sent').innerHTML = S.map(function (s, i) {
+          var v = Math.round(p * (0.75 + 0.35 * (((i * 37) % 10) / 10)))
+          return (
+            '<div><span>' +
+            v +
+            '</span><b style="height:' +
+            Math.min(100, v / 1.8) +
+            '%;background:' +
+            (v >= g ? 'var(--teal)' : 'var(--blue)') +
+            '"></b>O' +
+            (i + 1) +
+            '</div>'
+          )
+        }).join('')
+        var R = D.texts.filter(function (t) {
+          return t.g == D.grade && t.r && t !== cur
+        })
+        $('recs').innerHTML = hasR
+          ? '<b>🎯 Practica tu pronunciación de la R</b><p class="mut" style="margin:4px 0 8px">Detectamos ' +
+            (bad.length
+              ? '“' + esc(bad[0]) + '” y otras ' + (bad.length - 1) + ' palabras'
+              : 'dificultad') +
+            ' con R. Estos textos te ayudan:</p>' +
+            (R.length
+              ? R.map(function (t) {
+                  return (
+                    '<div class="li"><span>' +
+                    esc(t.t) +
+                    '</span><button class="btn s" onclick="practice(' +
+                    D.texts.indexOf(t) +
+                    ')">Practicar</button></div>'
+                  )
+                }).join('')
+              : '<p class="mut">Tu profe aún no sube textos de refuerzo.</p>')
+          : '<b>✅ Sin errores frecuentes</b>'
+      }
+      function practice(i) {
+        cur = D.texts[i]
+        go(1)
+      }
+      function setGrade(g) {
+        D.grade = g
+        cur = null
+        renderProfile()
+      }
+      function renderProfile() {
+        $('nm').value = D.name
+        $('gg').innerHTML = [1, 2, 3, 4, 5, 6]
+          .map(function (g) {
+            return (
+              '<button class="gc' +
+              (g == D.grade ? ' on' : '') +
+              '" style="flex:0 0 30%" onclick="setGrade(' +
+              g +
+              ')">' +
+              g +
+              '° básico</button>'
+            )
+          })
+          .join('')
+        $('ss').innerHTML = ['A', 'B', 'C']
+          .map(function (s) {
+            return (
+              '<button class="gc' +
+              (s == D.sec ? ' on' : '') +
+              '" onclick="D.sec=\'' +
+              s +
+              '\';renderProfile()">' +
+              s +
+              '</button>'
+            )
+          })
+          .join('')
+        renderHome()
+      }
+      $('nm').oninput = function () {
+        D.name = this.value || 'Estudiante'
+        $('hello').textContent = '¡Hola, ' + D.name + '!'
+      }
+      $('ag').innerHTML = [1, 2, 3, 4, 5, 6]
+        .map(function (g) {
+          return '<option value="' + g + '">' + g + '° básico</option>'
+        })
+        .join('')
+      $('ag').value = 3
+      $('ag').onchange = renderAdmin
+      function renderAdmin() {
+        var g = +$('ag').value
+        $('am').value = D.goals[g]
+        var L = D.texts.filter(function (t) {
+          return t.g == g
+        })
+        $('al').innerHTML = L.length
+          ? L.map(function (t) {
+              return (
+                '<div class="li"><span>' +
+                (t.r ? '🎯 ' : '📖 ') +
+                esc(t.t) +
+                '</span><button aria-label="Eliminar" onclick="del(' +
+                D.texts.indexOf(t) +
+                ')">×</button></div>'
+              )
+            }).join('')
+          : '<p class="mut">Aún no hay textos.</p>'
+      }
+      function saveGoal() {
+        var v = +$('am').value
+        if (v < 20 || v > 250) return toast('Ingresa una meta entre 20 y 250 PPM')
+        D.goals[+$('ag').value] = v
+        toast('Meta guardada para ' + $('ag').value + '° básico')
+        renderHome()
+      }
+      function publish() {
+        var t = $('at').value.trim(),
+          b = $('ab').value.trim()
+        if (!t || b.split(/\s+/).length < 5)
+          return toast('Agrega título y al menos 5 palabras')
+        D.texts.push({ t: t, b: b, g: +$('ag').value, r: $('ar').checked ? 1 : 0 })
+        $('at').value = $('ab').value = ''
+        $('ar').checked = false
+        renderAdmin()
+        renderHome()
+        toast('Texto publicado en ' + $('ag').value + '° básico')
+      }
+      function del(i) {
+        D.texts.splice(i, 1)
+        renderAdmin()
+        renderHome()
+        toast('Texto eliminado')
+      }
+      $('af').onchange = function () {
+        var f = this.files[0]
+        if (!f) return
+        var r = new FileReader()
+        r.onload = function () {
+          $('ab').value = String(r.result).slice(0, 2000)
+          if (!$('at').value) $('at').value = f.name.replace(/\.txt$/i, '')
+        }
+        r.readAsText(f)
+      }
+      renderProfile()
+    </script>
+  </body>
+</html>
