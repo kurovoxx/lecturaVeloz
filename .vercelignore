@@ -5,10 +5,10 @@
 node_modules
 dist
 coverage
-supabase
-scripts
-master-prompt.md
-Lectura Veloz – Prototipo.html
+/supabase/
+/scripts/
+/master-prompt.md
+/Lectura Veloz – Prototipo.html
 
 # Pruebas: no se despliegan como funciones ni se necesitan en el build
 **/*.test.ts
