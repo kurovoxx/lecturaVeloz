@@ -133,6 +133,10 @@ Sin `dev:api`, el análisis final responde error de conexión.
 rutas SPA, headers básicos y `maxDuration` de las funciones. `.vercelignore` excluye
 tests, migraciones y archivos locales del despliegue.
 
+> En el plan Hobby, Vercel limita a 12 funciones por deployment. Por eso `api/` debe
+> contener solo los dos endpoints (`analyze.ts` y `report-pdf.ts`); la lógica compartida
+> vive en `server/lib/` y no se cuenta como función.
+
 1. Sube el repo a GitHub/GitLab e importa el proyecto en Vercel. Detectará Vite; no
    cambies el build (`npm run build`) ni el output (`dist`).
 2. Configura estas Environment Variables en Vercel (Production y Preview):
@@ -191,6 +195,7 @@ src/
 api/
   analyze.ts           Endpoint POST /api/analyze
   report-pdf.ts        Endpoint POST /api/report-pdf (informe mensual)
+server/
   lib/                 Alineación, scoring, fonemas, rate limit y proveedor STT
 supabase/
   migrations/          Migraciones versionadas

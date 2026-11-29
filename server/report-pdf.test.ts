@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TeacherCourseReport } from '../src/types/database'
-import { buildPdf } from './report-pdf'
+import { buildPdf } from '../api/report-pdf'
 
 const report: TeacherCourseReport = {
   course: {
