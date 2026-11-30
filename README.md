@@ -136,6 +136,10 @@ tests, migraciones y archivos locales del despliegue.
 > En el plan Hobby, Vercel limita a 12 funciones por deployment. Por eso `api/` debe
 > contener solo los dos endpoints (`analyze.ts` y `report-pdf.ts`); la lógica compartida
 > vive en `server/lib/` y no se cuenta como función.
+>
+> `api/package.json` fuerza el modo CommonJS dentro de `api/`. Con el `"type": "module"`
+> del `package.json` raíz, Vercel usa ESM nativo y no empaqueta los imports que salen de
+> `api/` (`../server/lib/...`), lo que produce `FUNCTION_INVOCATION_FAILED` en runtime.
 
 1. Sube el repo a GitHub/GitLab e importa el proyecto en Vercel. Detectará Vite; no
    cambies el build (`npm run build`) ni el output (`dist`).
