@@ -119,7 +119,7 @@ Sin `dev:api`, el análisis final responde error de conexión.
 | `npm run dev`       | Solo interfaz (Vite)             |
 | `npm run dev:api`   | Solo API local en el puerto 8787 |
 | `npm run dev:all`   | Interfaz + API local             |
-| `npm run build`     | Genera API + typecheck + build   |
+| `npm run build`     | Typecheck + build de producción  |
 | `npm run build:api` | Bundles autónomos de `api/`      |
 | `npm run preview`   | Previsualiza el build            |
 | `npm run lint`      | ESLint                           |
@@ -135,12 +135,12 @@ rutas SPA, headers básicos y `maxDuration` de las funciones. `.vercelignore` ex
 tests, migraciones y archivos locales del despliegue.
 
 > En el plan Hobby, Vercel limita a 12 funciones por deployment. Por eso `api/` solo
-> contiene los dos endpoints generados (`analyze.js` y `report-pdf.js`).
+> contiene los dos endpoints generados (`analyze.mjs` y `report-pdf.mjs`).
 >
 > Vercel no empaqueta de forma fiable los imports relativos que salen de `api/`, lo que
 > produce `FUNCTION_INVOCATION_FAILED` en runtime. Para evitarlo, `npm run build:api`
-> usa esbuild para inlinear todo el código local en `api/analyze.js` y
-> `api/report-pdf.js`; solo quedan imports de paquetes (`zod`, `@supabase/supabase-js`,
+> usa esbuild para inlinear todo el código local en `api/analyze.mjs` y
+> `api/report-pdf.mjs`; solo quedan imports de paquetes (`zod`, `@supabase/supabase-js`,
 > `pdf-lib`). El código fuente vive en `server/entries/` y `server/lib/`.
 
 1. Sube el repo a GitHub/GitLab e importa el proyecto en Vercel. Detectará Vite; no
@@ -199,8 +199,8 @@ src/
   pages/               Landing, login, onboarding, inicio, biblioteca, resultados, docente
   types/               Tipos de base de datos
 api/
-  analyze.js           Bundle autónomo de POST /api/analyze
-  report-pdf.js        Bundle autónomo de POST /api/report-pdf (informe mensual)
+  analyze.mjs          Bundle autónomo de POST /api/analyze
+  report-pdf.mjs       Bundle autónomo de POST /api/report-pdf (informe mensual)
 server/
   entries/             Handlers fuente de los endpoints
   lib/                 Alineación, scoring, fonemas, rate limit y proveedor STT

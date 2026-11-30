@@ -34,10 +34,10 @@
     }
   ],
   "functions": {
-    "api/analyze.js": {
+    "api/analyze.mjs": {
       "maxDuration": 60
     },
-    "api/report-pdf.js": {
+    "api/report-pdf.mjs": {
       "maxDuration": 30
     }
   }

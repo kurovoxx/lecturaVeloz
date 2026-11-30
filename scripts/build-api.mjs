@@ -2,8 +2,8 @@ import { build } from 'esbuild'
 import { mkdir } from 'node:fs/promises'
 
 const entries = [
-  { entry: 'server/entries/analyze.ts', outfile: 'api/analyze.js' },
-  { entry: 'server/entries/report-pdf.ts', outfile: 'api/report-pdf.js' },
+  { entry: 'server/entries/analyze.ts', outfile: 'api/analyze.mjs' },
+  { entry: 'server/entries/report-pdf.ts', outfile: 'api/report-pdf.mjs' },
 ]
 
 await mkdir('api', { recursive: true })
@@ -22,4 +22,4 @@ for (const { entry, outfile } of entries) {
   })
 }
 
-console.log('API functions bundled: api/analyze.js, api/report-pdf.js')
+console.log('API functions bundled: api/analyze.mjs, api/report-pdf.mjs')

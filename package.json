@@ -11,7 +11,7 @@
     "dev:api": "tsx watch scripts/dev-api.ts",
     "dev:all": "concurrently -k \"npm:dev:api\" \"npm:dev\"",
     "build:api": "node scripts/build-api.mjs",
-    "build": "npm run build:api && tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
