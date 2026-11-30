@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { existsSync } from 'node:fs'
-import { handleAnalyze } from '../api/analyze'
-import { handleReportPdf } from '../api/report-pdf'
+import { handleAnalyze } from '../server/entries/analyze'
+import { handleReportPdf } from '../server/entries/report-pdf'
 
 for (const file of ['.env.local', '.env']) {
   if (existsSync(file)) {

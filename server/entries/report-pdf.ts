@@ -1,9 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
 import { z } from 'zod'
-import type { Database, TeacherCourseReport } from '../src/types/database'
-import { getEnv } from '../server/lib/env'
-import { ApiError } from '../server/lib/errors'
+import type { Database, TeacherCourseReport } from '../../src/types/database'
+import { getEnv } from '../lib/env'
+import { ApiError } from '../lib/errors'
 
 const bodySchema = z.object({
   courseId: z.string().uuid(),

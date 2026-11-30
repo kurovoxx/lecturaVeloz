@@ -4,22 +4,22 @@ import type {
   AnalysisMetrics,
   AnalysisResult,
   AnalysisWord,
-} from '../src/features/reading/analysis-types'
-import type { Database } from '../src/types/database'
+} from '../../src/features/reading/analysis-types'
+import type { Database } from '../../src/types/database'
 import {
   alignWords,
   buildExpectedWords,
   buildSentencePpm,
   toSpokenWords,
-} from '../server/lib/align'
-import { getEnv } from '../server/lib/env'
-import { ApiError } from '../server/lib/errors'
-import { aggregatePhonemeErrors, annotatePhonemes } from '../server/lib/phonemes'
-import { checkRateLimit } from '../server/lib/rate-limit'
-import { countsAsCorrect, scoreReading } from '../server/lib/scoring'
-import { createSpeechProvider } from '../server/lib/speech'
-import { SpeechProviderError } from '../server/lib/speech/provider'
-import { getAdminClient, getPublicClient } from '../server/lib/supabase'
+} from '../lib/align'
+import { getEnv } from '../lib/env'
+import { ApiError } from '../lib/errors'
+import { aggregatePhonemeErrors, annotatePhonemes } from '../lib/phonemes'
+import { checkRateLimit } from '../lib/rate-limit'
+import { countsAsCorrect, scoreReading } from '../lib/scoring'
+import { createSpeechProvider } from '../lib/speech'
+import { SpeechProviderError } from '../lib/speech/provider'
+import { getAdminClient, getPublicClient } from '../lib/supabase'
 
 const MAX_EXPECTED_WORDS = 1000
 const MAX_SPOKEN_WORDS = 2000

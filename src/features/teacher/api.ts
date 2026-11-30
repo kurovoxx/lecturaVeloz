@@ -94,7 +94,15 @@ export async function updateTeacherText(
 
 export async function deleteTeacherText(id: string): Promise<void> {
   const { error } = await supabase.from('texts').delete().eq('id', id)
-  if (error) throw error
+  if (!error) return
+
+  if (error.code === '23503') {
+    throw new Error(
+      'Este texto ya tiene lecturas de estudiantes y no se puede eliminar. Archívalo para ocultarlo de la biblioteca.',
+    )
+  }
+
+  throw error
 }
 
 export interface ReportDownload {
